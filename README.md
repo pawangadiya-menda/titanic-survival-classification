@@ -1,115 +1,129 @@
 # 🚢 Titanic Survival Classification
-**IIIT Hyderabad AI/ML Program — Mini Hackathon**
 
-> Predicting passenger survival using ensemble Machine Learning models — built as part of the IIIT Hyderabad / TalentSprint AI & ML certification program.
+> **IIIT Hyderabad AI/ML Programme — Mini Hackathon**
 
----
+A supervised machine learning project that predicts whether a Titanic passenger survived using demographic and travel-related features. The project compares multiple classifiers and combines them through a **VotingClassifier ensemble**.
 
 ## 🔗 Open in Google Colab
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1pEDPgicSVZqB6eXkRy11iZTQxhhhXvAF)
 
----
+## 🎯 Problem Statement
 
-## 📌 Problem Statement
+**Task:** Binary classification
 
-Binary classification: predict whether a Titanic passenger **survived (1)** or **did not survive (0)** based on features like age, sex, passenger class, fare, cabin, and port of embarkation.
+Predict:
 
-**Dataset:** 891 training rows · 418 test rows
+- `1` → Passenger survived
+- `0` → Passenger did not survive
 
----
+The model uses features including age, sex, passenger class, fare, cabin information and port of embarkation.
 
-## 🧠 Approach & Methodology
+**Dataset:** 891 training rows and 418 test rows.
 
-### Step 1 — Data Exploration
-- Analyzed shape, dtypes, and missing value distribution
-- Key findings: `Age` (177 missing), `Cabin` (687 missing), `Embarked` (2 missing)
+## 🧠 Machine Learning Pipeline
 
-### Step 2 — Train / Validation Split
-- Split **before** preprocessing to prevent data leakage
-- `train_test_split` with stratification on `Survived`
+```text
+Raw Titanic Data
+      ↓
+Exploratory Analysis
+      ↓
+Train / Validation Split
+      ↓
+Cleaning & Feature Engineering
+      ↓
+Model Training
+      ↓
+Model Comparison
+      ↓
+VotingClassifier Ensemble
+      ↓
+Predictions / Submission
+```
 
-### Step 3 — Data Cleaning & Feature Engineering
+### 1. Data Exploration
+
+The dataset was inspected for shape, data types and missing values. Important missing-value areas included:
+
+- `Age`
+- `Cabin`
+- `Embarked`
+
+### 2. Train / Validation Split
+
+The data was split before preprocessing to reduce the risk of data leakage, using stratification on the target variable.
+
+### 3. Feature Engineering & Cleaning
 
 | Feature | Treatment |
 |---|---|
-| `Age` | Random fill within [mean − std, mean + std] |
-| `Cabin` | Converted to binary `Has_Cabin` flag |
+| `Age` | Random fill within a range based on mean and standard deviation |
+| `Cabin` | Converted into a binary `Has_Cabin` feature |
 | `Embarked` | Mode imputation |
-| `Sex` | Label encoded (male=1, female=0) |
+| `Sex` | Label encoded |
 | `Fare` | Binned into categories |
-| `Pclass`, `SibSp`, `Parch` | Used as-is |
+| `Pclass`, `SibSp`, `Parch` | Used as model features |
 
-### Step 4 — Model: VotingClassifier Ensemble
-Combined 4 base classifiers using hard voting:
+### 4. Model Comparison
+
+The project compares:
 
 - Logistic Regression
 - Decision Tree
 - Random Forest
 - Support Vector Machine (SVM)
 
-### Step 5 — Test Set Preprocessing
-Applied same transformations using **training statistics only** — no data leakage into test pipeline.
+These models are then combined using a hard-voting `VotingClassifier`.
 
-### Step 6 — Submission File
-Final predictions exported as `submission.csv` for hackathon evaluation.
+### 5. Test Pipeline
 
----
+The same preprocessing logic is applied to unseen data using statistics learned from the training set to avoid leakage.
 
 ## 📊 Results
 
 | Model | Validation Accuracy |
-|---|---|
+|---|---:|
 | Logistic Regression | 81.56% |
 | Decision Tree | 81.56% |
 | Random Forest | 80.45% |
 | SVM | 81.01% |
-| **VotingClassifier (Ensemble)** | **~82%** |
+| **VotingClassifier Ensemble** | **~82%** |
 
-All individual models exceeded **80% accuracy** before ensembling.
+## 🛠️ Tech Stack
 
----
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Google Colab
 
-## 🛠 Tech Stack
+## 🔍 Product / Decision-Making Lens
 
-| Tool | Purpose |
-|---|---|
-| Python 3.x | Core language |
-| Pandas, NumPy | Data manipulation |
-| Scikit-learn | ML models, preprocessing, evaluation |
-| Google Colab | Development & execution environment |
+This project is also a useful exercise in model trade-offs:
 
----
+- **Accuracy vs. interpretability:** a more complex ensemble may improve predictions while making the decision process harder to explain.
+- **Data quality vs. model complexity:** feature engineering and leakage prevention can be as important as changing the algorithm.
+- **Metrics depend on the use case:** accuracy is useful here for the hackathon task, but a production classification system may require precision, recall, F1 or cost-sensitive thresholds.
 
 ## 💡 Key Learnings
 
-- **Ensemble models** reduce variance by combining multiple weak learners — VotingClassifier is the simplest form of model stacking
-- **Data leakage prevention**: fitting scalers only on training data, then transforming validation/test separately
-- **Feature engineering** (Cabin → binary flag, Fare binning) significantly improved model signal
-- Understanding `fit_transform` vs `transform` — a critical distinction for production ML pipelines
-- Running cells in correct order in Colab matters — session state is sequential
+- Train/validation separation must happen before fitting preprocessing steps.
+- Feature engineering can convert sparse or messy variables into more useful model signals.
+- Ensembles combine different model behaviours, but improvement should be verified rather than assumed.
+- `fit_transform()` and `transform()` play different roles in a leakage-safe ML pipeline.
 
----
+## 📁 Repository
 
-## 📁 Repository Structure
+The complete notebook can be opened directly using the Google Colab link above.
 
-```
-titanic-survival-classification/
-├── README.md                         ← Project documentation (you are here)
-└── Titanic_Hackathon.ipynb           ← Full notebook (open via Colab badge above)
-```
+## 🔗 Related Projects
 
----
+- [📚 India District Literacy Prediction](https://github.com/pawangadiya-menda/india-district-literacy-prediction)
+- [🧭 RAG, Machine Learning & AI Agents](https://github.com/pawangadiya-menda/rag-agents-learning)
 
 ## 👤 Author
 
-**Pawan Kumar Gadiya**
+**Pawan Kumar Gadiya**  
 Senior Product Manager | AI/ML Learner
-IIIT Hyderabad × TalentSprint Executive Programme in AI & ML
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue)](https://www.linkedin.com/in/pawangadiya)
-[![GitHub](https://img.shields.io/badge/GitHub-pawangadiya--menda-black)](https://github.com/pawangadiya-menda)
-
----
-
-*Part of a broader ML learning portfolio — also see [India District Literacy Prediction](https://github.com/pawangadiya-menda/india-district-literacy-prediction)*
+[GitHub](https://github.com/pawangadiya-menda) · [LinkedIn](https://www.linkedin.com/in/pawangadiya/)
